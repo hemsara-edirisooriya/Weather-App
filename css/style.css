@@ -32,6 +32,7 @@ body {
   background-color: var(--page);
   background-size: cover;
   background-position: center;
+  background-repeat: no-repeat;
   background-attachment: fixed;
   color: var(--text);
   min-height: 100vh;
@@ -45,31 +46,31 @@ body {
 
 body.weather-clear {
   background-image: linear-gradient(rgba(16, 32, 48, 0.28), rgba(16, 32, 48, 0.38)),
-    url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1920&q=85");
+    url("../assets/img/sunny.jpg");
 }
 body.weather-cloud {
   background-image: linear-gradient(rgba(20, 28, 38, 0.38), rgba(20, 28, 38, 0.48)),
-    url("https://images.unsplash.com/photo-1499346030926-9a72daac6c63?auto=format&fit=crop&w=1920&q=85");
+    url("../assets/img/windy.jpg");
 }
 body.weather-fog {
   background-image: linear-gradient(rgba(54, 64, 72, 0.42), rgba(54, 64, 72, 0.52)),
-    url("https://images.unsplash.com/photo-1485236715568-ddc5ee6ca227?auto=format&fit=crop&w=1920&q=85");
+    url("../assets/img/cloudy.jpg");
 }
 body.weather-rain {
   background-image: linear-gradient(rgba(14, 27, 42, 0.48), rgba(14, 27, 42, 0.58)),
-    url("https://images.unsplash.com/photo-1519692933481-e162a57d6721?auto=format&fit=crop&w=1920&q=85");
+    url("../assets/img/rainy.jpg");
 }
 body.weather-snow {
   background-image: linear-gradient(rgba(68, 82, 96, 0.34), rgba(68, 82, 96, 0.46)),
-    url("https://images.unsplash.com/photo-1491002052546-bf38f186af56?auto=format&fit=crop&w=1920&q=85");
+    url("../assets/img/snowy.jpg");
 }
 body.weather-thunder {
   background-image: linear-gradient(rgba(8, 12, 22, 0.58), rgba(8, 12, 22, 0.66)),
-    url("https://images.unsplash.com/photo-1605727216801-e27ce1d0cc28?auto=format&fit=crop&w=1920&q=85");
+    url("../assets/img/stormy.jpg");
 }
 body.weather-night {
   background-image: linear-gradient(rgba(5, 10, 28, 0.58), rgba(5, 10, 28, 0.68)),
-    url("https://images.unsplash.com/photo-1505322022379-7c3353ee6291?auto=format&fit=crop&w=1920&q=85");
+    url("../assets/img/cloudy.jpg");
 }
 
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
