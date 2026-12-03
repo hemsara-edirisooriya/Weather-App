@@ -3,11 +3,98 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weather App</title>
+    <meta name="description" content="A live weather forecast dashboard">
+    <title>Weatherly</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    
-    <script src="JS/api.js"></script>
+    <main class="app">
+        <header class="topbar">
+            <button class="icon-btn" id="locationBtn" type="button" title="Use my location" aria-label="Use my location">&#9678;</button>
+            <span class="location" id="locationLabel">Locating...</span>
+            <form class="search" id="searchForm" role="search">
+                <span aria-hidden="true">&#128269;</span>
+                <input id="searchInput" type="search" placeholder="Search city..." autocomplete="off" aria-label="Search city">
+            </form>
+            <div class="theme-toggle" aria-label="Choose theme">
+                <button id="lightTheme" type="button" title="Light theme" aria-label="Light theme">&#9728;</button>
+                <button id="darkTheme" class="active" type="button" title="Dark theme" aria-label="Dark theme">&#9789;</button>
+            </div>
+        </header>
+
+        <section class="left">
+            <div class="tabs-row">
+                <nav class="tabs" aria-label="Weather sections">
+                    <a class="active" href="#forecast">Today</a>
+                    <a href="#hourly">Hourly</a>
+                    <a href="#forecast">7 days</a>
+                </nav>
+                <div class="segment" aria-label="Temperature unit">
+                    <button id="celsiusBtn" class="active" type="button">Celsius</button>
+                    <button id="fahrenheitBtn" type="button">Fahrenheit</button>
+                </div>
+            </div>
+            <section class="forecast" id="forecast" aria-label="Daily forecast">
+                <div class="loading-card">Loading weather...</div>
+            </section>
+            <div class="map-head" id="hourly">
+                <h3>Hourly temperature</h3>
+                <button class="pill" id="refreshBtn" type="button">Refresh</button>
+            </div>
+            <div class="hourly-strip" id="hourlyStrip" aria-label="Upcoming hourly forecast"></div>
+            <div class="map-head">
+                <h3>Location map</h3>
+                <a class="pill" id="mapLink" href="https://www.google.com/maps" target="_blank" rel="noopener">Open Google Maps</a>
+            </div>
+            <div class="google-map">
+                <iframe
+                    id="googleMap"
+                    title="Google map showing the selected location"
+                    src="https://maps.google.com/maps?q=51.5072,-0.1276&z=10&output=embed"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </section>
+
+        <aside class="right">
+            <h3>Temperature</h3>
+            <div class="chart" id="chart">
+                <div class="y-labels" id="yLabels"></div>
+                <div class="bars" id="bars"></div>
+            </div>
+            <div class="cities-head">
+                <h3>Other locations</h3>
+                <button id="addLocationBtn" type="button">+ Add</button>
+            </div>
+            <div class="cities" id="cities"></div>
+            <section class="highlights" aria-label="Today's weather highlights">
+                <h3>Today's highlights</h3>
+                <div class="highlight-grid" id="highlights">
+                    <article class="highlight highlight-sun">
+                        <span class="highlight-icon" aria-hidden="true">☀</span>
+                        <div>
+                            <small>Sunrise · Sunset</small>
+                            <strong>--:-- · --:--</strong>
+                        </div>
+                    </article>
+                    <article class="highlight">
+                        <small>High / low</small>
+                        <strong>--° / --°</strong>
+                    </article>
+                    <article class="highlight">
+                        <small>Rain chance</small>
+                        <strong>--%</strong>
+                    </article>
+                </div>
+            </section>
+        </aside>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="JS/app.js"></script>
 </body>
 </html>
